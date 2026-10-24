@@ -1,0 +1,129 @@
+,spearman,mutual_info,lasso_l1,random_forest,rfecv,total
+gross_total,1,1,1,1,1,5
+total_tax,1,1,1,1,1,5
+line_discount,1,1,1,1,1,5
+prior_std_purchase_value,1,1,1,1,1,5
+purchase_count_90d,1,1,1,1,1,5
+purchase_count_365d,1,1,1,1,1,5
+purchase_count_180d,1,1,1,1,1,5
+customer_tenure_days,1,1,1,1,0,4
+prior_mean_gap_days,1,1,1,1,0,4
+prior_min_purchase_value,1,1,1,1,0,4
+spend_180d,1,1,1,1,0,4
+prior_std_gap_days,1,1,1,1,0,4
+purchase_count_30d,1,1,1,0,1,4
+prior_purchase_count,1,1,1,1,0,4
+days_since_previous_purchase,1,1,1,1,0,4
+prior_max_purchase_value,1,1,1,1,0,4
+salesperson_VLOOKUP Master 4,1,1,1,0,1,4
+payment_type_Maybe Tomorrow Payment 7,1,1,1,0,1,4
+spend_365d,1,1,1,1,0,4
+payment_type_Maybe Tomorrow Payment 9,1,1,1,0,1,4
+transport_method_Maybe Tomorrow Delivery 68,1,1,1,0,1,4
+transport_method_Maybe Tomorrow Delivery 72,1,1,1,0,1,4
+commercial_region_Region RG23: We Will See Later,1,1,1,0,1,4
+commercial_zone_Decorative Dashboard Zone 4,1,1,1,0,1,4
+city_City CY54: Final Final Harbor,1,1,1,0,1,4
+postal_area_Postal area PA249: Hidden Sheet Sector,1,1,1,0,1,4
+municipality_Municipality MU31: Council of Last Minute Edits,1,1,1,0,1,4
+city_City CY172: Pivot Table Grove,1,1,1,0,1,4
+city_City CY281: Null Value Falls,1,1,1,0,1,4
+municipality_Municipality MU3: Council of Last Minute Edits,1,1,1,0,1,4
+municipality_missing,1,1,1,0,1,4
+island_Island IS2: The Pivot Archipelago,1,1,1,0,1,4
+postal_code_Postal code PC639: #REF! Delivery Route,1,1,1,0,1,4
+postal_code_Postal code PC513: #REF! Delivery Route,1,1,1,0,1,4
+postal_code_Postal code PC778: #REF! Delivery Route,1,1,1,0,1,4
+postal_code_missing,1,1,1,0,1,4
+postal_code_Postal code PC211: #REF! Delivery Route,1,1,1,0,1,4
+postal_area_Postal area PA84: Hidden Sheet Sector,1,1,1,0,1,4
+transport_method_Maybe Tomorrow Delivery 80,1,0,1,0,1,3
+transport_method_Maybe Tomorrow Delivery 56,1,0,1,0,1,3
+postal_area_missing,1,1,0,0,1,3
+postal_code_Postal code PC200: #REF! Delivery Route,1,1,0,0,1,3
+postal_area_Postal area PA114: Hidden Sheet Sector,1,0,1,0,1,3
+city_City CY61: Conditional Format Harbor,1,0,1,0,1,3
+postal_area_Postal area PA264: Hidden Sheet Sector,1,0,1,0,1,3
+postal_area_Postal area PA267: Hidden Sheet Sector,1,0,1,0,1,3
+postal_area_Postal area PA252: Hidden Sheet Sector,1,0,1,0,1,3
+postal_code_Postal code PC718: #REF! Delivery Route,1,1,0,0,1,3
+island_missing,1,1,1,0,0,3
+municipality_Municipality MU11: Council of Last Minute Edits,1,0,1,0,1,3
+transport_method_Maybe Tomorrow Delivery 78,1,0,1,0,1,3
+commercial_region_Region RG27: We Will See Later,1,0,1,0,1,3
+transport_method_Maybe Tomorrow Delivery 45,1,0,1,0,1,3
+municipality_Municipality MU70: Council of Last Minute Edits,1,1,0,0,1,3
+city_City CY112: Nested IF Heights,1,0,1,0,1,3
+municipality_Municipality MU4: Council of Last Minute Edits,1,0,1,0,1,3
+customer_since_year,1,1,1,0,0,3
+transport_method_Maybe Tomorrow Delivery 51,1,0,1,0,1,3
+transport_method_Maybe Tomorrow Delivery 41,1,0,1,0,1,3
+transport_method_Maybe Tomorrow Delivery 53,1,0,1,0,1,3
+n_details,1,1,1,0,0,3
+cost,0,1,1,1,0,3
+salesperson_VLOOKUP Master 7,1,0,1,0,1,3
+prior_mean_purchase_value,1,1,1,0,0,3
+postal_code_Postal code PC700: #REF! Delivery Route,1,0,1,0,1,3
+postal_code_Postal code PC545: #REF! Delivery Route,1,0,1,0,1,3
+city_City CY151: Hidden Sheet Bay,1,0,1,0,1,3
+postal_area_Postal area PA119: Hidden Sheet Sector,0,0,1,0,1,2
+commercial_region_Region RG29: We Will See Later,0,0,1,0,1,2
+commercial_region_Region RG34: We Will See Later,0,0,1,0,1,2
+postal_area_Postal area PA255: Hidden Sheet Sector,0,0,1,0,1,2
+city_City CY196: Pivot Table Hills,1,0,0,0,1,2
+municipality_Municipality MU122: Council of Last Minute Edits,0,0,1,0,1,2
+municipality_Municipality MU12: Council of Last Minute Edits,1,0,0,0,1,2
+island_Island IS8: The Pivot Archipelago,1,0,0,0,1,2
+postal_code_Postal code PC204: #REF! Delivery Route,1,1,0,0,0,2
+postal_code_Postal code PC261: #REF! Delivery Route,1,0,0,0,1,2
+postal_area_Postal area PA261: Hidden Sheet Sector,1,0,0,0,1,2
+municipality_Municipality MU9: Council of Last Minute Edits,0,0,1,0,1,2
+commercial_region_Region RG31: We Will See Later,1,0,0,0,1,2
+salesperson_missing,0,0,1,0,1,2
+transport_method_Maybe Tomorrow Delivery 40,0,0,1,0,1,2
+transport_method_Maybe Tomorrow Delivery 73,1,0,1,0,0,2
+transport_method_Maybe Tomorrow Delivery 71,0,0,1,0,1,2
+salesperson_VLOOKUP Master 2,0,0,1,0,1,2
+payment_type_Maybe Tomorrow Payment 12,0,0,1,0,1,2
+commercial_region_Region RG18: We Will See Later,1,0,1,0,0,2
+warehouse_missing,0,0,1,0,1,2
+invoice_count_current_purchase,1,0,1,0,0,2
+global_discount,1,0,1,0,0,2
+shipping_charges,0,1,1,0,0,2
+municipality_Municipality MU10: Council of Last Minute Edits,1,0,1,0,0,2
+city_City CY190: Cached Result Grove,0,0,1,0,1,2
+city_City CY37: Conditional Format Borough,0,0,1,0,1,2
+commercial_region_Region RG9: We Will See Later,1,0,0,0,1,2
+island_Island IS7: The Pivot Archipelago,1,0,0,0,1,2
+postal_area_Postal area PA268: Hidden Sheet Sector,0,0,0,0,1,1
+postal_area_Postal area PA263: Hidden Sheet Sector,0,0,0,0,1,1
+municipality_Municipality MU6: Council of Last Minute Edits,0,0,0,0,1,1
+commercial_region_Region RG28: We Will See Later,1,0,0,0,0,1
+transport_method_Maybe Tomorrow Delivery 66,0,0,0,0,1,1
+transport_method_missing,0,0,0,0,1,1
+document_series_Ctrl Z Series 3,0,0,1,0,0,1
+commercial_region_Region RG19: We Will See Later,0,0,0,0,1,1
+transport_method_Maybe Tomorrow Delivery 59,1,0,0,0,0,1
+transport_method_Maybe Tomorrow Delivery 36,0,0,0,0,1,1
+salesperson_VLOOKUP Master 9,0,0,1,0,0,1
+transport_method_Maybe Tomorrow Delivery 35,0,0,0,0,1,1
+transport_method_Maybe Tomorrow Delivery 61,0,0,0,0,1,1
+transport_method_Maybe Tomorrow Delivery 47,0,0,0,0,1,1
+random_noise,0,0,1,0,0,1
+payment_type_missing,0,0,0,0,1,1
+city_missing,0,0,1,0,0,1
+postal_code_Postal code PC540: #REF! Delivery Route,0,0,0,0,1,1
+postal_area_Postal area PA262: Hidden Sheet Sector,0,0,0,0,1,1
+city_City CY147: VLOOKUP Bay,0,0,0,0,1,1
+island_Island IS6: The Pivot Archipelago,0,0,0,0,1,1
+island_Island IS4: The Pivot Archipelago,0,0,0,0,1,1
+municipality_Municipality MU1: Council of Last Minute Edits,0,0,0,0,1,1
+city_City CY71: Spill Error Harbor,0,0,0,0,1,1
+postal_area_Postal area PA247: Hidden Sheet Sector,0,0,0,0,1,1
+document_series_Ctrl Z Series 2,0,0,0,0,0,0
+transport_method_Maybe Tomorrow Delivery 44,0,0,0,0,0,0
+transport_method_Maybe Tomorrow Delivery 46,0,0,0,0,0,0
+city_City CY194: PowerPoint New Hills,0,0,0,0,0,0
+municipality_Municipality MU2: Council of Last Minute Edits,0,0,0,0,0,0
+postal_code_Postal code PC600: #REF! Delivery Route,0,0,0,0,0,0
+postal_code_Postal code PC747: #REF! Delivery Route,0,0,0,0,0,0
