@@ -1,68 +1,59 @@
 feature
-gross_total
-total_tax
 line_discount
-prior_std_purchase_value
-purchase_count_90d
 purchase_count_365d
 purchase_count_180d
-customer_tenure_days
+total_tax
+purchase_count_90d
+prior_std_purchase_value
+gross_total
+prior_max_purchase_value
+payment_type_Maybe Tomorrow Payment 9
+island_missing
+postal_area_Postal area PA84: Hidden Sheet Sector
+spend_180d
+purchase_count_30d
+prior_std_gap_days
 prior_mean_gap_days
 prior_min_purchase_value
-spend_180d
-prior_std_gap_days
-purchase_count_30d
 prior_purchase_count
 days_since_previous_purchase
-prior_max_purchase_value
+postal_code_Postal code PC778: #REF! Delivery Route
 salesperson_VLOOKUP Master 4
+municipality_missing
+commercial_region_Region RG9: We Will See Later
+commercial_region_Region RG27: We Will See Later
+commercial_region_Region RG23: We Will See Later
+island_Island IS1: The Pivot Archipelago
+transport_method_Maybe Tomorrow Delivery 80
+island_Island IS2: The Pivot Archipelago
+transport_method_Maybe Tomorrow Delivery 72
+municipality_Municipality MU15: Council of Last Minute Edits
+municipality_Municipality MU31: Council of Last Minute Edits
+municipality_Municipality MU70: Council of Last Minute Edits
+postal_code_Postal code PC200: #REF! Delivery Route
+city_City CY151: Hidden Sheet Bay
+city_City CY172: Pivot Table Grove
+city_City CY54: Final Final Harbor
+postal_area_Postal area PA114: Hidden Sheet Sector
+postal_area_Postal area PA249: Hidden Sheet Sector
+transport_method_Maybe Tomorrow Delivery 53
+postal_code_Postal code PC211: #REF! Delivery Route
+postal_code_Postal code PC378: #REF! Delivery Route
+postal_code_Postal code PC513: #REF! Delivery Route
+postal_code_Postal code PC545: #REF! Delivery Route
+postal_code_Postal code PC700: #REF! Delivery Route
+postal_code_Postal code PC718: #REF! Delivery Route
+transport_method_Maybe Tomorrow Delivery 68
+postal_code_missing
+transport_method_Maybe Tomorrow Delivery 41
+customer_since_year
+transport_method_Maybe Tomorrow Delivery 11
+commercial_zone_Decorative Dashboard Zone 4
+transport_method_Maybe Tomorrow Delivery 51
+n_details
+invoice_count_current_purchase
+customer_tenure_days
+prior_mean_purchase_value
 payment_type_Maybe Tomorrow Payment 7
 spend_365d
-payment_type_Maybe Tomorrow Payment 9
-transport_method_Maybe Tomorrow Delivery 68
-transport_method_Maybe Tomorrow Delivery 72
-commercial_region_Region RG23: We Will See Later
-commercial_zone_Decorative Dashboard Zone 4
-city_City CY54: Final Final Harbor
-postal_area_Postal area PA249: Hidden Sheet Sector
-municipality_Municipality MU31: Council of Last Minute Edits
-city_City CY172: Pivot Table Grove
-city_City CY281: Null Value Falls
-municipality_Municipality MU3: Council of Last Minute Edits
-municipality_missing
-island_Island IS2: The Pivot Archipelago
-postal_code_Postal code PC639: #REF! Delivery Route
-postal_code_Postal code PC513: #REF! Delivery Route
-postal_code_Postal code PC778: #REF! Delivery Route
-postal_code_missing
-postal_code_Postal code PC211: #REF! Delivery Route
-postal_area_Postal area PA84: Hidden Sheet Sector
-transport_method_Maybe Tomorrow Delivery 80
-transport_method_Maybe Tomorrow Delivery 56
-postal_area_missing
-postal_code_Postal code PC200: #REF! Delivery Route
-postal_area_Postal area PA114: Hidden Sheet Sector
-city_City CY61: Conditional Format Harbor
-postal_area_Postal area PA264: Hidden Sheet Sector
-postal_area_Postal area PA267: Hidden Sheet Sector
-postal_area_Postal area PA252: Hidden Sheet Sector
-postal_code_Postal code PC718: #REF! Delivery Route
-island_missing
-municipality_Municipality MU11: Council of Last Minute Edits
-transport_method_Maybe Tomorrow Delivery 78
-commercial_region_Region RG27: We Will See Later
 transport_method_Maybe Tomorrow Delivery 45
-municipality_Municipality MU70: Council of Last Minute Edits
-city_City CY112: Nested IF Heights
-municipality_Municipality MU4: Council of Last Minute Edits
-customer_since_year
-transport_method_Maybe Tomorrow Delivery 51
-transport_method_Maybe Tomorrow Delivery 41
-transport_method_Maybe Tomorrow Delivery 53
-n_details
-cost
-salesperson_VLOOKUP Master 7
-prior_mean_purchase_value
-postal_code_Postal code PC700: #REF! Delivery Route
-postal_code_Postal code PC545: #REF! Delivery Route
-city_City CY151: Hidden Sheet Bay
