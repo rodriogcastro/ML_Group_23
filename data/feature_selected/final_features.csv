@@ -1,58 +1,31 @@
 feature
-line_discount
-prior_std_gap_days
-days_since_previous_purchase
-prior_mean_purchase_value
-purchase_count_90d
 prior_purchase_count
-prior_max_purchase_value
-spend_365d
+purchase_count_180d
 purchase_count_365d
+purchase_count_90d
+gross_total
 purchase_count_30d
-prior_mean_gap_days
-missingindicator_prior_mean_purchase_value
-missingindicator_prior_std_purchase_value
-has_island
-customer_since_year
-total_tax
 customer_tenure_days
+prior_std_purchase_value
+spend_180d
+has_island
+payment_type_Maybe Tomorrow Payment 9
+customer_since_year
 salesperson_VLOOKUP Master 1
-transport_method_Maybe Tomorrow Delivery 11
 commercial_region_Region RG24: We Will See Later
 commercial_region_Region RG23: We Will See Later
-missingindicator_prior_std_gap_days
-payment_type_Maybe Tomorrow Payment 9
-purchase_weekday_Monday
-prior_min_purchase_value
-purchase_month_month_03
-purchase_month_month_01
-purchase_month_month_09
-purchase_month_month_05
-transport_method_Maybe Tomorrow Delivery 53
-transport_method_Maybe Tomorrow Delivery 68
-transport_method_Maybe Tomorrow Delivery 72
+transport_method_Maybe Tomorrow Delivery 11
+prior_std_gap_days
 salesperson_VLOOKUP Master 4
-warehouse_Final Excel Warehouse 1
+spend_365d
 transport_method_Maybe Tomorrow Delivery 80
-country_or_region_Country CT10: Land of The Final Version
-commercial_region_Region RG29: We Will See Later
-purchase_month_month_11
-purchase_weekday_Tuesday
-purchase_month_month_10
-cost
-purchase_weekday_Friday
-purchase_month_month_12
-purchase_weekday_Saturday
-n_details
-transport_method_Maybe Tomorrow Delivery 71
-transport_method_Maybe Tomorrow Delivery 61
-payment_type_Maybe Tomorrow Payment 7
-transport_method_Maybe Tomorrow Delivery 51
-transport_method_Maybe Tomorrow Delivery 36
-salesperson_missing
+transport_method_Maybe Tomorrow Delivery 68
 salesperson_VLOOKUP Master 9
-purchase_month_month_08
-purchase_month_month_04
-transport_method_Maybe Tomorrow Delivery 73
-commercial_region_Region RG27: We Will See Later
-transport_method_infrequent_sklearn
+commercial_region_Region RG29: We Will See Later
+country_or_region_Country CT10: Land of The Final Version
+warehouse_Final Excel Warehouse 1
+transport_method_Maybe Tomorrow Delivery 51
+transport_method_Maybe Tomorrow Delivery 53
+prior_mean_gap_days
+total_tax
+days_since_previous_purchase
