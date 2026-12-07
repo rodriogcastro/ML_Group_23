@@ -14,8 +14,9 @@ Fit the preprocessor inside each cross-validation fold by putting it in a Pipeli
     cross_val_score(pipe, X_train_clean, y_train, cv=TemporalFolds(load_dates(), n_splits=5), scoring="roc_auc")
 
 The column lists below are fixed names, copied from what Notebook 2 computes on the
-training set. Columns not listed (identifiers, 'purchase_date', and the location or
-calendar fields when they are not chosen) are dropped by the ColumnTransformer.
+training set. Columns not listed (identifiers, 'purchase_date', the location or calendar
+fields when they are not chosen, and the engineered features not kept) are dropped by the
+ColumnTransformer.
 """
 import numpy as np
 import pandas as pd
@@ -67,11 +68,19 @@ LOG_COLS = [
 
 # structural missing values: the value cannot exist when the customer has too few previous
 # purchases (Notebook 2, "Missing values before imputation")
+# (the engineered ratios are included: they are only used when they are in ENGINEERED_COLS)
 STRUCTURAL_COLS = [
-    "prior_std_gap_days", "prior_mean_gap_days", "prior_std_purchase_value",
-    "days_since_previous_purchase", "prior_mean_purchase_value", "prior_min_purchase_value",
-    "prior_max_purchase_value",
+    "count_ratio_30_90", "spend_ratio_30_90", "repeat_rate_history", "value_vs_previous", "gap_cv",
+    "prior_std_gap_days", "delay_index", "prior_mean_gap_days", "prior_std_purchase_value",
+    "spend_ratio_90_365", "ticket_365_vs_usual", "count_ratio_90_365", "days_since_previous_purchase",
+    "prior_mean_purchase_value", "prior_min_purchase_value", "prior_max_purchase_value",
+    "purchases_per_month", "spend_per_day", "value_vs_usual",
 ]
+
+# engineered features kept by the Feature Engineering Benchmark of Notebook 2 (all the candidates are in
+# the clean data; only these are used by build_preprocessor()). Binary ones are imputed but not scaled.
+ENGINEERED_COLS = []
+ENGINEERED_BINARY_COLS = ["has_discount", "has_shipping", "is_first_purchase"]
 
 # options chosen by the Preprocessing Benchmark of Notebook 2 ("Chosen options")
 CHOSEN = {"scaling": "robust", "missing_indicators": False, "num_imputer": "median",
@@ -188,14 +197,17 @@ def make_cat_imputer(kind="missing"):
 
 
 def make_preprocessor(scaling="standard", missing_indicators=False, keep_geo=False, calendar=True,
-                      num_imputer="median", cat_imputer="missing"):
+                      num_imputer="median", cat_imputer="missing", engineered=()):
     """Builds the (unfitted) preprocessing ColumnTransformer for one combination of options.
 
     scaling="none" imputes and encodes without scaling (used only for the *_encoded exports).
+    engineered: engineered features to add (none by default; build_preprocessor() adds ENGINEERED_COLS).
     """
     categorical = CATEGORICAL_COLS + (GEO_COLS if keep_geo else []) + (CALENDAR_COLS if calendar else [])
-    log_cols = [c for c in CONTINUOUS_COLS if c in LOG_COLS] if scaling == "log" else []
-    other_cols = [c for c in CONTINUOUS_COLS if c not in log_cols]
+    continuous = CONTINUOUS_COLS + [c for c in engineered if c not in ENGINEERED_BINARY_COLS]
+    binary = BINARY_COLS + [c for c in engineered if c in ENGINEERED_BINARY_COLS]
+    log_cols = [c for c in continuous if c in LOG_COLS] if scaling == "log" else []
+    other_cols = [c for c in continuous if c not in log_cols]
 
     continuous_steps = [("impute", make_num_imputer(num_imputer))]
     if scaling != "none":
@@ -203,7 +215,7 @@ def make_preprocessor(scaling="standard", missing_indicators=False, keep_geo=Fal
 
     steps = [
         ("continuous", Pipeline(continuous_steps), other_cols),
-        ("binary", SimpleImputer(strategy="median"), BINARY_COLS),
+        ("binary", SimpleImputer(strategy="median"), binary),
         ("categorical", Pipeline([
             ("impute", make_cat_imputer(cat_imputer)),
             ("encode", OneHotEncoder(handle_unknown="infrequent_if_exist", min_frequency=20, sparse_output=False)),
@@ -216,11 +228,12 @@ def make_preprocessor(scaling="standard", missing_indicators=False, keep_geo=Fal
             ("scale", StandardScaler()),
         ]), log_cols))
     if missing_indicators:
-        steps.append(("missing", MissingIndicator(features="missing-only", error_on_new=False), NUMERIC_COLS))
+        steps.append(("missing", MissingIndicator(features="missing-only", error_on_new=False),
+                      NUMERIC_COLS + list(engineered)))
     # plain column names (e.g. 'random_noise', 'payment_type_missing') in get_feature_names_out()
     return ColumnTransformer(steps, verbose_feature_names_out=False)
 
 
 def build_preprocessor():
-    """The preprocessor with the options chosen in Notebook 2, unfitted."""
-    return make_preprocessor(**CHOSEN)
+    """The preprocessor with the options and engineered features chosen in Notebook 2, unfitted."""
+    return make_preprocessor(**CHOSEN, engineered=ENGINEERED_COLS)
