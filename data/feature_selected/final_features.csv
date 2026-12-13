@@ -1,0 +1,31 @@
+feature
+purchase_count_365d
+purchase_count_180d
+purchase_count_90d
+prior_purchase_count
+gross_total
+has_island
+payment_type_Maybe Tomorrow Payment 9
+salesperson_VLOOKUP Master 1
+spend_180d
+purchase_count_30d
+transport_method_Maybe Tomorrow Delivery 11
+prior_std_purchase_value
+customer_tenure_days
+commercial_region_Region RG23: We Will See Later
+commercial_region_Region RG24: We Will See Later
+customer_since_year
+transport_method_Maybe Tomorrow Delivery 53
+transport_method_Maybe Tomorrow Delivery 51
+salesperson_VLOOKUP Master 9
+total_tax
+transport_method_Maybe Tomorrow Delivery 68
+transport_method_Maybe Tomorrow Delivery 80
+warehouse_Final Excel Warehouse 1
+country_or_region_Country CT10: Land of The Final Version
+commercial_region_Region RG29: We Will See Later
+salesperson_VLOOKUP Master 4
+spend_365d
+prior_std_gap_days
+prior_mean_gap_days
+days_since_previous_purchase
