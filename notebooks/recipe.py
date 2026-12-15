@@ -79,7 +79,7 @@ STRUCTURAL_COLS = [
 
 # engineered features kept by the Feature Engineering Benchmark of Notebook 2 (all the candidates are in
 # the clean data; only these are used by build_preprocessor()). Binary ones are imputed but not scaled.
-ENGINEERED_COLS = []
+ENGINEERED_COLS = ["purchases_per_month", "spend_per_day"]
 ENGINEERED_BINARY_COLS = ["has_discount", "has_shipping", "is_first_purchase"]
 
 # options chosen by the Preprocessing Benchmark of Notebook 2 ("Chosen options")
