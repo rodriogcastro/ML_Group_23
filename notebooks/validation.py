@@ -19,9 +19,9 @@ GAP_DAYS = 90          # the target looks 90 days ahead
 FIRST_BLOCK = 0.5      # the first fold trains on at least 50% of the rows
 
 
-def load_dates(path="../data/processed/purchase_date_train.csv"):
-    """purchase_date of the training rows (80%), indexed by ID."""
-    dates = pd.read_csv(path, index_col=0).squeeze("columns")
+def load_dates(path="../data/clean/X_train_clean.csv"):
+    """purchase_date of the training rows (80%), indexed by ID, read from the clean data of Notebook 2."""
+    dates = pd.read_csv(path, index_col=0, usecols=["ID", "purchase_date"]).squeeze("columns")
     return pd.to_datetime(dates)
 
 
