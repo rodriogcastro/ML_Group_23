@@ -37,13 +37,13 @@ gross_total,4,0.8
 purchase_count_180d,4,0.8
 salesperson_VLOOKUP Master 7,4,0.8
 transport_method_Maybe Tomorrow Delivery 47,4,0.8
-document_series_Ctrl Z Series 3,4,0.8
+document_series_Ctrl Z Series 1,4,0.8
 commercial_region_Region RG18: We Will See Later,4,0.8
 has_island,4,0.8
 payment_type_Maybe Tomorrow Payment 9,4,0.8
 transport_method_Maybe Tomorrow Delivery 78,3,0.6
-document_series_Ctrl Z Series 1,3,0.6
 transport_method_Maybe Tomorrow Delivery 11,3,0.6
+document_series_Ctrl Z Series 3,3,0.6
 transport_method_Maybe Tomorrow Delivery 73,2,0.4
 salesperson_VLOOKUP Master 2,1,0.2
 commercial_region_Region RG17: We Will See Later,1,0.2
