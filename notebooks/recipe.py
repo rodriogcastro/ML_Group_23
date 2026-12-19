@@ -13,7 +13,7 @@ Fit the preprocessor inside each cross-validation fold by putting it in a Pipeli
     pipe = Pipeline([("prep", build_preprocessor()), ("model", LogisticRegression(max_iter=5000))])
     cross_val_score(pipe, X_train_clean, y_train, cv=TemporalFolds(load_dates(), n_splits=5), scoring="roc_auc")
 
-build_preprocessor() uses CHOSEN (Notebook 2, Section 12) and ENGINEERED_COLS (Notebook 2, Section 13).
+build_preprocessor() uses CHOSEN (Notebook 2, Section 10) and ENGINEERED_COLS (Notebook 2, Section 11).
 The column lists below are fixed names, copied from what Notebook 2 computes on the
 training set. Columns not listed (identifiers, 'purchase_date', the location or calendar
 fields when they are not chosen, and the engineered features not kept) are dropped by the
@@ -69,7 +69,7 @@ LOG_COLS = [
 ]
 
 # structural missing values: the value cannot exist when the customer has too few previous
-# purchases (Notebook 2, Section 10). Only used by the "zero_structural" imputer, which is not chosen.
+# purchases (Notebook 2, Section 8). Only used by the "zero_structural" imputer, which is not chosen.
 # (the engineered ratios are included: they are only used when they are in ENGINEERED_COLS)
 STRUCTURAL_COLS = [
     "count_ratio_30_90", "spend_ratio_30_90", "repeat_rate_history", "value_vs_previous", "gap_cv",
@@ -79,13 +79,13 @@ STRUCTURAL_COLS = [
     "purchases_per_month", "spend_per_day", "value_vs_usual",
 ]
 
-# engineered features kept by the Feature Engineering Benchmark (Notebook 2, Section 13): the groups with a mean
+# engineered features kept by the Feature Engineering Benchmark (Notebook 2, Section 11): the groups with a mean
 # above the baseline that are better in at least 4 of 5 folds (regularity, lifetime_rates, first_purchase).
 # Binary ones are imputed but not scaled.
 ENGINEERED_COLS = ["gap_cv", "purchases_per_month", "spend_per_day", "is_first_purchase"]
 ENGINEERED_BINARY_COLS = ["has_discount", "has_shipping", "is_first_purchase"]
 
-# options chosen by the Preprocessing Benchmark (Notebook 2, Section 12)
+# options chosen by the Preprocessing Benchmark (Notebook 2, Section 10)
 CHOSEN = {"scaling": "log", "missing_indicators": False, "num_imputer": "median",
           "cat_imputer": "missing", "keep_geo": False, "calendar": False}
 
