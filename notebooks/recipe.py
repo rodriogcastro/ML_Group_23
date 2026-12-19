@@ -228,7 +228,7 @@ def make_preprocessor(scaling="standard", missing_indicators=False, keep_geo=Fal
     if log_cols:
         steps.append(("log", Pipeline([
             ("impute", make_num_imputer(num_imputer, keep_empty_features=False)),
-            ("log", FunctionTransformer(log1p_nonnegative)),
+            ("log", FunctionTransformer(log1p_nonnegative, feature_names_out="one-to-one")),
             ("scale", StandardScaler()),
         ]), log_cols))
     if missing_indicators:
