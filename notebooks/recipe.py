@@ -13,6 +13,7 @@ Fit the preprocessor inside each cross-validation fold by putting it in a Pipeli
     pipe = Pipeline([("prep", build_preprocessor()), ("model", LogisticRegression(max_iter=5000))])
     cross_val_score(pipe, X_train_clean, y_train, cv=TemporalFolds(load_dates(), n_splits=5), scoring="roc_auc")
 
+build_preprocessor() uses CHOSEN (Notebook 2, Section 10) and ENGINEERED_COLS (Notebook 2, Section 11).
 The column lists below are fixed names, copied from what Notebook 2 computes on the
 training set. Columns not listed (identifiers, 'purchase_date', the location or calendar
 fields when they are not chosen, and the engineered features not kept) are dropped by the
@@ -54,7 +55,8 @@ CATEGORICAL_COLS = [
     "document_series", "country_or_region", "commercial_region",
 ]
 
-# log transformation candidates: non-negative and right-skewed (skewness > 1) in the training set
+# log-transformed when scaling="log" (the chosen option): non-negative and right-skewed (skewness > 1)
+# in the training set
 LOG_COLS = [
     "total_payable", "gross_total", "net_total", "total_tax", "shipping_charges",
     "global_discount", "line_discount", "cost", "n_details", "invoice_count_current_purchase",
@@ -67,7 +69,7 @@ LOG_COLS = [
 ]
 
 # structural missing values: the value cannot exist when the customer has too few previous
-# purchases (Notebook 2, "Missing values before imputation")
+# purchases (Notebook 2, Section 8). Only used by the "zero_structural" imputer, which is not chosen.
 # (the engineered ratios are included: they are only used when they are in ENGINEERED_COLS)
 STRUCTURAL_COLS = [
     "count_ratio_30_90", "spend_ratio_30_90", "repeat_rate_history", "value_vs_previous", "gap_cv",
@@ -77,14 +79,14 @@ STRUCTURAL_COLS = [
     "purchases_per_month", "spend_per_day", "value_vs_usual",
 ]
 
-# engineered features kept by the Feature Engineering Benchmark of Notebook 2: none, no group passes its
-# rule (all the candidates stay in the clean data, unused by build_preprocessor()). Binary ones would be
-# imputed but not scaled.
-ENGINEERED_COLS = []
+# engineered features kept by the Feature Engineering Benchmark (Notebook 2, Section 11): the groups with a mean
+# above the baseline that are better in at least 4 of 5 folds (regularity, lifetime_rates, first_purchase).
+# Binary ones are imputed but not scaled.
+ENGINEERED_COLS = ["gap_cv", "purchases_per_month", "spend_per_day", "is_first_purchase"]
 ENGINEERED_BINARY_COLS = ["has_discount", "has_shipping", "is_first_purchase"]
 
-# options chosen by the Preprocessing Benchmark of Notebook 2 ("Chosen options")
-CHOSEN = {"scaling": "robust", "missing_indicators": False, "num_imputer": "median",
+# options chosen by the Preprocessing Benchmark (Notebook 2, Section 10)
+CHOSEN = {"scaling": "log", "missing_indicators": False, "num_imputer": "median",
           "cat_imputer": "missing", "keep_geo": False, "calendar": False}
 
 RANDOM_STATE = 42
@@ -201,7 +203,8 @@ def make_preprocessor(scaling="standard", missing_indicators=False, keep_geo=Fal
                       num_imputer="median", cat_imputer="missing", engineered=()):
     """Builds the (unfitted) preprocessing ColumnTransformer for one combination of options.
 
-    scaling="none" imputes and encodes without scaling (used only for the *_encoded exports).
+    scaling: "standard", "robust", "log" (log1p + StandardScaler on LOG_COLS, StandardScaler on the
+    other continuous columns) or "none" (imputes and encodes without scaling).
     engineered: engineered features to add (none by default; build_preprocessor() adds ENGINEERED_COLS).
     """
     categorical = CATEGORICAL_COLS + (GEO_COLS if keep_geo else []) + (CALENDAR_COLS if calendar else [])
