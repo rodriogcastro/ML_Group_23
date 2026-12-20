@@ -1,101 +1,65 @@
 # ML_Group_23
 
-This repository provides the notebooks and supporting files for the DSAA
-Machine Learning practical classes.
+**Everything & Then Some: Predicting Customer Repeat Purchases with ML**
 
-## Repository materials
+This repository hosts the Machine Learning course project of Group 23
+Mariana Silva (20260582), Afonso Domingos (20260679),
+Inês Lima (20260520) and Rodrigo Castro (20260519).
 
-| Folder | Purpose |
+We predict `repeat_purchase_90d`, which says whether a customer buys again
+within 90 days of a purchase. The work moves from exploratory analysis to
+preprocessing, feature selection and the comparison of several algorithms.
+
+## Repository 
+
+| Folder | Content |
 |---|---|
-| [notebooks/](notebooks/) | Practical notebooks organised by week |
-| [solutions/](solutions/) | Worked solutions published as separate notebooks |
-| [data/](data/) | Datasets opened by the notebooks |
-| [logs/](logs/) | Cleaning logs used in later practicals |
-| [assets/](assets/) | Diagrams used by the notebooks |
-| [results/](results/) | Shared scores, fitted models and saved selections |
-| [project/](project/) | Course project materials |
+| [notebooks/](notebooks/) | Project notebooks|
+| [notebooks/functions/](notebooks/functions/) | Shared Python Functions used in the notebooks |
+| [notebooks/images/](notebooks/images/) | Header |
+| [data/](data/) | Original datasets and the files created by the notebooks |
+| [results/](results/) | Model comparison table and the fitted final model |
+| [submissions/](submissions/) | Prediction files for the test set |
 
-Keep your own work in a separate copy of a notebook so repository updates can
-bring in new materials without overwriting your answers.
+### Notebooks
 
-The notebooks share the supplied data, cleaning logs, diagrams and saved model
-results. Keep the complete repository together: a later practical can read
-results from an earlier one even if you have not run that notebook to its end.
-Running a notebook can update files in `data/`, `logs/` and `results/`.
-
-## Set up the course environment
-
-Complete this setup once on the computer you will use for the practicals.
-
-### 1. Install Conda
-
-Install [Miniconda or Anaconda](https://www.anaconda.com/download). On Windows,
-open Anaconda Prompt after installation. On macOS or Linux, open a terminal.
-
-Check that Conda is available:
-
-```text
-conda --version
-```
-
-### 2. Download the repository
-
-For the simplest start, select **Code**, then **Download ZIP** on the repository
-page and extract the archive. To receive later notebooks and solutions more
-easily, clone the repository with GitHub Desktop or Git:
-
-```text
-git clone https://github.com/RicardoSantos0/ML_DSAA_Practicals.git
-cd ML_DSAA_Practicals
-```
-
-Run the remaining commands from the folder containing `environment.yml`.
-
-### 3. Create and activate the environment
-
-```text
-conda env create -f environment.yml
-conda activate machine_learning
-```
-
-If the environment already exists and `environment.yml` has changed, update it:
-
-```text
-conda env update -f environment.yml --prune
-```
-
-### 4. Start Jupyter Notebook
-
-```text
-jupyter notebook
-```
-
-Open the notebook for the current week under `notebooks/`. Keep the repository
-folder structure unchanged because the notebooks load files from `data/`,
-`logs/` and `assets/` by relative path.
-
-## Get new notebooks and solutions
-
-If you cloned the repository, close any running notebooks and pull the latest
-version. Save your work outside the tracked notebook files first:
-
-```text
-git pull
-```
-
-GitHub Desktop users can select **Fetch origin** and then **Pull origin**.
-Students using ZIP downloads should download and extract a fresh copy, then
-copy their own working notebooks into it.
-
-## Common setup problems
-
-| Problem | Resolution |
+| Notebook | Content |
 |---|---|
-| `conda` is not recognised on Windows | Use Anaconda Prompt, or run `conda init powershell` once and reopen PowerShell. |
-| `EnvironmentFileNotFound` appears | Change into the repository folder that contains `environment.yml`. |
-| The environment already exists | Run `conda env update -f environment.yml --prune`. |
-| Imports fail in Jupyter | Stop Jupyter, activate `machine_learning`, and start Jupyter again. |
-| A notebook cannot find a data or image file | Start Jupyter from the repository root and keep the supplied folder structure unchanged. |
+| `00_Project_Overview.ipynb` |  |
+| `01_Data_Exploration.ipynb` | Dataset overview, descriptive statistics, data quality checks and the cleaning log |
+| `02_Data_Preprocessing.ipynb` | Applies the cleaning decisions, joins the clients table, splits the data in time, compares preprocessing options and engineered features, and exports clean data |
+| `03_Feature_Selection .ipynb` | Filters, L1 and other selectors compared in time-based folds, and the final feature set |
+| `04_Modelling.ipynb` | Eleven algorithms against a baseline, nested cross-validation, threshold choice, final model and submission |
+| `05_Open_Ended.ipynb` | |
 
-If a notebook still fails after these checks, record the complete error message
-and ask an instructor for help.
+### Shared Functions
+
+| Module | Task |
+|---|---|
+| `palette.py` | Plot colours and style used across Notebooks 01–04 |
+| `recipe.py` | Preprocessing recipe (imputation, encoding, scaling) built as a scikit-learn step |
+| `preprocessing.py` | Loads a logged recipe and fits it inside each training fold |
+| `validation.py` | Time-based folds (`TemporalFolds`) and purchase dates for cross-validation |
+| `selection.py` | Feature selection steps of Notebook 3, reused by Notebook 4 |
+
+### Data
+
+| Path | Content |
+|---|---|
+| `data/train.csv`, `data/test.csv` | Original training and test sets |
+| `data/clientes.csv` | Clients table joined in Notebook 2 |
+| `data/sample_submission.csv` | Submission format |
+| `data/clean/` | Clean train, validation and test sets exported by Notebook 2 (not yet imputed, encoded or scaled) |
+| `data/feature_selected/` | Comparison tables and the chosen selection from Notebook 3 |
+| `data/processed/` | Encoded and scaled versions of the sets |
+
+
+## Results
+
+[results/results.csv](results/results.csv) records, for each algorithm, the
+best hyperparameters, the nested ROC-AUC and F1 (mean, standard deviation and
+per fold), the fitting time and a short conclusion. The final model, a
+Multilayer Perceptron, is saved with its decision threshold in
+[results/mlp_model.joblib](results/mlp_model.joblib), and its predictions for
+the test set are in
+[submissions/submission_final.csv](submissions/submission_final.csv).
