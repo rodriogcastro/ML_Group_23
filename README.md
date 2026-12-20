@@ -55,11 +55,8 @@ preprocessing, feature selection and the comparison of several algorithms.
 
 
 ## Results
-
-[results/results.csv](results/results.csv) records, for each algorithm, the
-best hyperparameters, the nested ROC-AUC and F1 (mean, standard deviation and
-per fold), the fitting time and a short conclusion. The final model, a
-Multilayer Perceptron, is saved with its decision threshold in
-[results/mlp_model.joblib](results/mlp_model.joblib), and its predictions for
-the test set are in
-[submissions/submission_final.csv](submissions/submission_final.csv).
+| Folder | Content |
+|---|---|
+| `results/results.csv` | Records, for each algorithm, the best hyperparameters, the nested ROC-AUC and F1 , the fitting time and a short conclusion |
+| `results/mlp_model.joblib` | The predictions for the test set |
+| `submissions/submission_final.csv`| Final Submission File| 
