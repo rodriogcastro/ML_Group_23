@@ -1,4 +1,4 @@
-"""Helpers of the exploratory analysis (Notebook 1), reused in Notebook 2.
+"""Helpers for our EDA, will be reused in Data Preprocessing.
 
 - `short` and `tidy` shorten column names and category labels for the plots.
 - `CleaningLog` records each cleaning decision of Notebook 1 and saves it as
