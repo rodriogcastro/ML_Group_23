@@ -9,8 +9,8 @@ from sklearn.base import clone
 from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import Pipeline
 
-from recipe import build_preprocessor
-from validation import TemporalFolds, load_dates
+from notebooks.functions.recipe import build_preprocessor
+from notebooks.functions.validation import TemporalFolds, load_dates
 
 RANDOM_STATE = 42
 SCORING = "roc_auc"   # used by make_selector (RFECV, forward selection), as in Notebook 3
