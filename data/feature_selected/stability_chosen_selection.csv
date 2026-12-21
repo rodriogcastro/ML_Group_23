@@ -1,5 +1,39 @@
 ,folds where kept,share
-total_tax,5,1.0
+customer_tenure_days,5,1.0
+random_noise,5,1.0
+gap_cv,5,1.0
+purchases_per_month,5,1.0
+spend_per_day,5,1.0
+payment_type_Maybe Tomorrow Payment 12,5,1.0
+payment_type_Maybe Tomorrow Payment 7,5,1.0
+payment_type_Maybe Tomorrow Payment 9,5,1.0
+payment_type_missing,5,1.0
+salesperson_VLOOKUP Master 1,5,1.0
+salesperson_VLOOKUP Master 2,5,1.0
+salesperson_VLOOKUP Master 4,5,1.0
+salesperson_VLOOKUP Master 7,5,1.0
+salesperson_missing,5,1.0
+transport_method_Maybe Tomorrow Delivery 11,5,1.0
+transport_method_Maybe Tomorrow Delivery 36,5,1.0
+transport_method_Maybe Tomorrow Delivery 40,5,1.0
+transport_method_Maybe Tomorrow Delivery 41,5,1.0
+transport_method_Maybe Tomorrow Delivery 46,5,1.0
+transport_method_Maybe Tomorrow Delivery 47,5,1.0
+transport_method_Maybe Tomorrow Delivery 53,5,1.0
+transport_method_Maybe Tomorrow Delivery 59,5,1.0
+transport_method_Maybe Tomorrow Delivery 71,5,1.0
+transport_method_Maybe Tomorrow Delivery 72,5,1.0
+transport_method_Maybe Tomorrow Delivery 73,5,1.0
+transport_method_Maybe Tomorrow Delivery 78,5,1.0
+transport_method_Maybe Tomorrow Delivery 80,5,1.0
+transport_method_missing,5,1.0
+transport_method_infrequent_sklearn,5,1.0
+warehouse_Final Excel Warehouse 1,5,1.0
+commercial_region_Region RG18: We Will See Later,5,1.0
+commercial_region_Region RG23: We Will See Later,5,1.0
+commercial_region_Region RG24: We Will See Later,5,1.0
+commercial_region_Region RG31: We Will See Later,5,1.0
+gross_total,5,1.0
 shipping_charges,5,1.0
 global_discount,5,1.0
 line_discount,5,1.0
@@ -7,45 +41,32 @@ cost,5,1.0
 n_details,5,1.0
 invoice_count_current_purchase,5,1.0
 days_since_previous_purchase,5,1.0
-customer_tenure_days,5,1.0
-prior_purchase_count,5,1.0
-prior_total_spend,5,1.0
-prior_mean_purchase_value,5,1.0
 prior_std_purchase_value,5,1.0
 prior_min_purchase_value,5,1.0
 prior_max_purchase_value,5,1.0
 prior_mean_gap_days,5,1.0
 prior_std_gap_days,5,1.0
 purchase_count_30d,5,1.0
-spend_30d,5,1.0
 purchase_count_90d,5,1.0
 spend_90d,5,1.0
 spend_180d,5,1.0
 purchase_count_365d,5,1.0
-spend_365d,5,1.0
-random_noise,5,1.0
 customer_since_year,5,1.0
-payment_type_Maybe Tomorrow Payment 12,5,1.0
-payment_type_Maybe Tomorrow Payment 7,5,1.0
-salesperson_VLOOKUP Master 1,5,1.0
-salesperson_VLOOKUP Master 4,5,1.0
-transport_method_Maybe Tomorrow Delivery 40,5,1.0
-transport_method_Maybe Tomorrow Delivery 59,5,1.0
-transport_method_Maybe Tomorrow Delivery 72,5,1.0
-commercial_region_Region RG23: We Will See Later,5,1.0
-gross_total,4,0.8
-purchase_count_180d,4,0.8
-salesperson_VLOOKUP Master 7,4,0.8
-transport_method_Maybe Tomorrow Delivery 47,4,0.8
-document_series_Ctrl Z Series 1,4,0.8
-commercial_region_Region RG18: We Will See Later,4,0.8
 has_island,4,0.8
-payment_type_Maybe Tomorrow Payment 9,4,0.8
-transport_method_Maybe Tomorrow Delivery 78,3,0.6
-transport_method_Maybe Tomorrow Delivery 11,3,0.6
-document_series_Ctrl Z Series 3,3,0.6
-transport_method_Maybe Tomorrow Delivery 73,2,0.4
-salesperson_VLOOKUP Master 2,1,0.2
+transport_method_Maybe Tomorrow Delivery 51,4,0.8
+transport_method_Maybe Tomorrow Delivery 68,4,0.8
+document_series_Ctrl Z Series 3,4,0.8
+commercial_region_Region RG19: We Will See Later,3,0.6
+commercial_region_infrequent_sklearn,3,0.6
+prior_total_spend,3,0.6
+commercial_region_Region RG27: We Will See Later,3,0.6
+transport_method_Maybe Tomorrow Delivery 35,2,0.4
+document_series_Ctrl Z Series 1,2,0.4
+is_first_purchase,2,0.4
+document_series_Ctrl Z Series 2,2,0.4
+commercial_region_Region RG29: We Will See Later,2,0.4
+spend_365d,2,0.4
 commercial_region_Region RG17: We Will See Later,1,0.2
-total_payable,1,0.2
-document_series_Ctrl Z Series 2,1,0.2
+transport_method_Maybe Tomorrow Delivery 61,1,0.2
+total_tax,1,0.2
+prior_mean_purchase_value,1,0.2
