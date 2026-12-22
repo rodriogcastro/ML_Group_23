@@ -222,8 +222,7 @@ def make_selection(min_freq=0.0, redundancy=None, selector="none", l1_C=0.1, dro
 
 # ==== Notebook 3, Section 6 ========================================================================
 
-CHOSEN_SELECTION = {"min_freq": 0.05, "redundancy": 0.95, "selector": "none", "l1_C": 0.3, "drop_noise": True}
-
+CHOSEN_SELECTION = {"min_freq": 0.02, "redundancy": 0.85, "selector": "none", "l1_C": 3, "drop_noise": True}
 
 def build_selection(dates=None):
     """The pipeline with the options chosen in this notebook, unfitted."""
