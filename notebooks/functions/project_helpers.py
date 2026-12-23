@@ -1,5 +1,8 @@
 """Helpers for our EDA, will be reused in Data Preprocessing.
 
+- Plot style: the colours and `apply_style()`, used by every notebook:
+      from functions.project_helpers import *
+      apply_style()
 - `short` and `tidy` shorten column names and category labels for the plots.
 - `CleaningLog` records each cleaning decision of Notebook 1 and saves it as
   JSON. 
@@ -15,6 +18,66 @@ from dataclasses import dataclass
 from pathlib import Path
 
 import pandas as pd
+
+import matplotlib as mpl
+import seaborn as sns
+from cycler import cycler
+from matplotlib.colors import LinearSegmentedColormap
+
+#------------------ Palette --------------------
+
+__all__ = ["MAIN", "SECOND", "THIRD", "SLATE", "GRID", "TITLE", "SERIES",
+           "SEQ_CMAP", "DIV_CMAP", "apply_style"]
+
+MAIN = "#1F3B5C"     # dark blue: 1st series, training, class 0, models in general
+SECOND = "#B85C17"   # dark orange: 2nd series, validation, class 1, highlight (e.g. the chosen model)
+THIRD = "#4F6F95"    # medium blue: only when there are 3 series
+SLATE = "#6E7F8D"    # baseline, reference lines (0.5, means), secondary text
+GRID = "#D5DADE"     # grid and outlines
+TITLE = "#112C47"    # plot titles
+SERIES = [MAIN, SECOND, THIRD, SLATE]   # fixed order, never recycled
+
+AXIS_TEXT = "#33404C"   # axis labels and spines
+TICK_TEXT = "#55626D"   # tick labels
+
+# heatmaps of values >= 0
+SEQ_CMAP = LinearSegmentedColormap.from_list("group23_seq", ["#F2F5F8", "#7FA3C8", MAIN, TITLE])
+# correlations (-1 to 1): always use vmin=-1, vmax=1
+DIV_CMAP = LinearSegmentedColormap.from_list("group23_div", [SECOND, "#EEF0F2", MAIN])
+
+
+
+_RC = {
+    "axes.prop_cycle": cycler(color=SERIES),
+    "figure.facecolor": "white",
+    "axes.facecolor": "white",
+    "savefig.facecolor": "white",
+    "axes.edgecolor": AXIS_TEXT,
+    "axes.labelcolor": AXIS_TEXT,
+    "axes.titlecolor": TITLE,
+    "axes.titleweight": "bold",
+    "figure.titleweight": "bold",
+    "axes.spines.top": False,
+    "axes.spines.right": False,
+    "axes.grid": True,
+    "grid.color": GRID,
+    "grid.linewidth": 0.6,
+    "xtick.color": TICK_TEXT,
+    "ytick.color": TICK_TEXT,
+    "text.color": AXIS_TEXT,
+    "legend.frameon": False,
+    "image.cmap": "group23_seq",
+}
+
+
+def apply_style():
+    """Sets the shared colours and style for matplotlib and seaborn."""
+    if "group23_seq" not in mpl.colormaps:
+        mpl.colormaps.register(SEQ_CMAP)
+    if "group23_div" not in mpl.colormaps:
+        mpl.colormaps.register(DIV_CMAP)
+    sns.set_theme(style="whitegrid", palette=SERIES, rc=_RC)
+    mpl.rcParams.update(_RC)
 
 
 # ---------------- Plot labels ----------------
@@ -47,7 +110,7 @@ def tidy(level):
 
 @dataclass(frozen=True)
 class CleaningStep:
-    """One cleaning decision: what, to which column, why, and how many rows."""
+    """One  recorded cleaning decision: what, to which column, why, and how many rows."""
     column: str
     action: str
     reason: str
@@ -56,43 +119,55 @@ class CleaningStep:
 
 
 class CleaningLog:
-    """The cleaning decisions of a notebook, in order. It records them; it does not clean."""
+    """A written record of the cleaning decisions made, in order."""
 
     def __init__(self, dataset):
         self.dataset = dataset
         self.steps = []
 
-    def record(self, column, action, reason, rows_affected, carries=None):
-        """Add one decision. Its reason may not be blank."""
+    def record(
+            self, column, action, reason, rows_affected, carries: dict | None = None):
+        """Append one decision. Its reason may not be blank."""
         if not reason.strip():
             raise ValueError("every cleaning step needs a stated reason")
-        # deepcopy: changing the dictionary afterwards does not change the log
-        self.steps.append(CleaningStep(column, action, reason, int(rows_affected), deepcopy(carries)))
+        self.steps.append(
+            CleaningStep(column, action, reason, int(rows_affected), deepcopy(carries)))
 
-    def records(self):
-        """One dictionary per step, without `carries`, ready for pd.DataFrame."""
-        return [{"column": s.column, "action": s.action, "reason": s.reason,
-                 "rows_affected": s.rows_affected} for s in self.steps]
+    def records(self) -> list[dict]:
+        """Return the log as plain dictionaries, ready for pd.DataFrame."""
+        return [{
+            "column": s.column, 
+            "action": s.action, 
+            "reason": s.reason,
+            "rows_affected": s.rows_affected} 
+        for s in self.steps
+        ]
 
     def to_json(self, path):
         """Write the log, `carries` included, to `path`."""
-        payload = {"dataset": self.dataset,
-                   "steps": [{**row, "carries": s.carries} for row, s in zip(self.records(), self.steps)]}
+
+        payload = {
+            "dataset": self.dataset,
+            "steps": [{**row, "carries": s.carries} for row, s in zip(self.records(), self.steps)]}
         path = Path(path)
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        path.write_text(
+            json.dumps(payload, indent=2, ensure_ascii=False) + "\n",
+            encoding="utf-8")
 
     @classmethod
-    def load(cls, path):
+    def load(cls, path) -> "CleaningLog":
         """Read a log written by `to_json`."""
         payload = json.loads(Path(path).read_text(encoding="utf-8"))
         log = cls(payload["dataset"])
         for s in payload["steps"]:
-            log.record(s["column"], s["action"], s["reason"], s["rows_affected"], s.get("carries"))
+            log.record(s["column"], s["action"], s["reason"],
+                       s["rows_affected"], s.get("carries"))
         return log
 
     def __len__(self):
         return len(self.steps)
+
 
 
 def apply_log(df, log, *, drop_rows=True, replace_values=True):
